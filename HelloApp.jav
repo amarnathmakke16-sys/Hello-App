@@ -1,15 +1,19 @@
 public class HelloApp {
     public static void main(String[] args) {
 
-        String message;
-
-        if (args.length > 0) {
-            String names = String.join(", ", args);
-            message = "Hello, " + names + "!";
+        if (args.length == 0) {
+            System.out.println("Hello, World!");
         } else {
-            message = "Hello, World!";
-        }
+            StringBuilder sb = new StringBuilder();
 
-        System.out.println(message);
+            for (String name : args) {
+                sb.append(name).append(", ");
+            }
+
+            // Remove last comma and space
+            sb.setLength(sb.length() - 2);
+
+            System.out.println("Hello, " + sb.toString() + "!");
+        }
     }
 }
