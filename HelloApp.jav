@@ -1,19 +1,26 @@
-public class HelloApp {
+ public class HelloApp {
     public static void main(String[] args) {
 
+        // Case 1: No arguments
         if (args.length == 0) {
             System.out.println("Hello, World!");
         } else {
-            StringBuilder sb = new StringBuilder();
 
+            StringBuilder nameBuilder = new StringBuilder();
+
+            // Enhanced for loop
             for (String name : args) {
-                sb.append(name).append(", ");
+                nameBuilder.append(name).append(", ");
             }
 
-            // Remove last comma and space
-            sb.setLength(sb.length() - 2);
+            // Remove trailing ", " using substring
+            String names = "";
 
-            System.out.println("Hello, " + sb.toString() + "!");
+            if (nameBuilder.length() > 0) {
+                names = nameBuilder.substring(0, nameBuilder.length() - 2);
+            }
+
+            System.out.println("Hello, " + names + "!");
         }
     }
 }
